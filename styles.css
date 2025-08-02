@@ -1,0 +1,261 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  line-height: 1.8;
+  padding: 20px;
+  min-height: 100vh;
+  position: relative;
+  /* Removed: overflow: hidden */
+}
+
+/* Animated Stars Background */
+#stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+#stars::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 200%; height: 200%;
+  background-image: 
+    radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+    radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px);
+  background-size: 50px 50px, 30px 30px;
+  background-position: 0 0, 25px 25px;
+  animation: twinkle 5s infinite linear;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* Container now allows natural flow */
+.container {
+  max-width: 600px;
+  background: rgba(20, 20, 40, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 40px 30px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 40px auto; /* Added top/bottom margin for scroll */
+  animation: fadeInUp 1.2s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Keep glow effect */
+.glow {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.8rem;
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  text-align: center;
+}
+
+.name {
+  font-size: 1.6rem;
+  color: #a1c4fd;
+  margin-bottom: 30px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Photo Styles */
+.photo-container {
+  margin: 30px auto;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #a1c4fd;
+  box-shadow: 0 8px 20px rgba(0, 120, 255, 0.4);
+  animation: float 6s ease-in-out infinite;
+  transition: transform 0.3s;
+}
+
+.photo-container:hover {
+  transform: scale(1.05);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.brother-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-caption {
+  font-style: italic;
+  color: #ccc;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.message {
+  font-size: 1.1rem;
+  margin: 25px 0;
+  color: #e0f7fa;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.6s ease;
+}
+
+.message.animate {
+  animation: slideIn 0.6s forwards;
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.highlight {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.highlight-box {
+  background: rgba(255, 193, 7, 0.2);
+  border-left: 5px solid #ff9800;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1.15rem;
+  color: #fff9c4;
+}
+
+.symbols {
+  font-size: 1.6rem;
+  background: linear-gradient(90deg, #ff758c, #ff7eb3);
+ 
+  -webkit-text-fill-color: transparent;
+  margin: 30px 0;
+  letter-spacing: 8px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0.7; }
+}
+
+/* Glowing Button */
+#loveButton {
+  margin-top: 20px;
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  background: linear-gradient(45deg, #00c9ff, #92fe9d);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0, 200, 255, 0.4);
+  transition: all 0.3s ease;
+  font-weight: 600;
+  display: block;
+  width: fit-content;
+  margin: 30px auto;
+}
+
+#loveButton:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0, 200, 255, 0.6);
+}
+
+#loveButton:active {
+  transform: scale(0.98);
+}
+
+/* Surprise Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  animation: fadeIn 0.5s;
+  overflow: auto;
+}
+
+.modal-content {
+  background: #fff;
+  margin: 15% auto;
+  padding: 30px;
+  border-radius: 20px;
+  width: 80%;
+  max-width: 500px;
+  color: #333;
+  animation: modalSlide 0.6s;
+}
+
+@keyframes modalSlide {
+  from { opacity: 0; transform: translateY(-30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.close {
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #aaa;
+}
+
+.close:hover {
+  color: #000;
+}
+
+/* Responsive for small screens */
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+    margin: 20px auto;
+  }
+  .glow {
+    font-size: 2.2rem;
+  }
+  .message {
+    font-size: 1rem;
+  }
+  .symbols {
+    font-size: 1.4rem;
+  }
+}
